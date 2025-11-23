@@ -1,6 +1,7 @@
 #include "Controlador.h"
 #include "../Validar/ValidarEntrada.h"
 #include "../Vista/Vista.h"
+#include "../Burbuja/Burbuja.h" // Incluido por si se usa la función en este archivo
 #include <iostream>
 #include <fstream> 
 #include <sstream> 
@@ -20,6 +21,7 @@ const std::string RUTA_DATA = "Data/";
 // =========================================================================
 
 void crearDirectorio(const std::string& path) {
+    // Usar _mkdir para compatibilidad con Windows, se puede cambiar a mkdir para POSIX
     _mkdir(path.c_str()); 
 }
 
@@ -276,7 +278,7 @@ void realizarReserva(Persona *persona, ListaCircularDoble<Asiento> *asientosGene
 
     mostrarEstadoAsientos(listaElegida, f, hora, false, registrosGlobal); 
 
-    // --- LOGICA DE DISPONIBILIDAD ---
+    // --- LOGICA de DISPONIBILIDAD ---
     int disponibles = 0;
     // Lista temporal para almacenar los numeros de asientos disponibles
     std::vector<int> asientosDisponibles; 
@@ -433,4 +435,5 @@ void buscarPorPersona(ListaCircularDoble<Persona> *personas)
     
     if (!encontrado)
         std::cout << "Persona con cedula " << cedula << " no encontrada.\n";
+        
 }

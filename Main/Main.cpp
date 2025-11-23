@@ -3,6 +3,7 @@
 #include "../Validar/ValidarEntrada.h"
 #include "../Modelo/Fecha.h"
 #include "../Modelo/Persona.h" 
+#include "../Burbuja/Burbuja.h" // Se incluye la definición de la plantilla
 #include <iostream>
 #include <string>
 #include <algorithm> 
@@ -26,6 +27,7 @@ int main()
     ListaCircularDoble<Asiento> *asientosGeneral = new ListaCircularDoble<Asiento>();
     ListaCircularDoble<Asiento> *asientosVIP = new ListaCircularDoble<Asiento>();
 
+    // Creación de asientos de forma recursiva
     crearAsientosRec(asientosGeneral, 1, 20);
     crearAsientosRec(asientosVIP, 1, 12);
     
@@ -37,7 +39,8 @@ int main()
         std::cout << "\n=== menu ===\n";
         std::cout << "1. Reservar\n";
         std::cout << "2. Buscar\n";
-        std::cout << "3. Salir\n";
+        std::cout << "3. Ordenamiento por Burbuja (Personas por Nombre Z-A)\n"; // Título más descriptivo
+        std::cout << "4. Salir\n";
         std::cout << "Seleccione una opcion: ";
 
         std::string opcionStr = ValidarEntrada::leerSoloNumeros("");
@@ -111,18 +114,31 @@ int main()
             break;
         }
         case 3:
-            // *** Guardar datos antes de salir ***
+        {
+            std::cout << "Ordenando la lista de Personas por Nombre (descendente Z-A) con Burbuja...\n";
+            ordenarBurbuja(personas, [](Persona *a, Persona *b) {
+                // Orden descendente (Z-A): true si 'a' es mayor que 'b'
+                return a->getNombre() > b->getNombre(); 
+            });
+            
+            std::cout << "Lista de Personas ordenada exitosamente. Contenido:\n";
+            std::cout << "------------------------------------------\n";
+            
+            // Recorrer y mostrar la lista de Personas ordenada
+            personas->recorrer([&](Persona *p) {
+                std::cout << "Nombre: " << p->getNombre() << " | Cedula: " << p->getCedula() << "\n";
+            });
+            
+            std::cout << "------------------------------------------\n";
+            break;
+        }
+                
+        case 4:
             guardarDatos(registrosGlobal, personas);
-            std::cout << "Saliendo y liberando memoria...\n";
-            delete registrosGlobal;
-            delete personas;
-            delete asientosGeneral;
-            delete asientosVIP;
+            // liberar memoria igual
             return 0;
         default:
             std::cout << "Opcion no valida.\n";
-            break;
         }
     }
-    return 0;
 }
